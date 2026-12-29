@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#151515">
+<meta name="description" content="AeroFrame Flight Lab for Android. Lær å fly, finn løsninger og gi private tilbakemeldinger om betaen.">
+<link rel="alternate" hreflang="nb" href="aeroframe-support-nb.html">
+<link rel="alternate" hreflang="en" href="aeroframe-support.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='91 158 250 118'%3E%3Cpath fill='%23ff6829' d='M91 276 185 158H227L133 276ZM148 276 242 158H290L341 253H276L253 210L204 276Z'/%3E%3C/svg%3E">
+<title>Pilothjelp · AeroFrame Flight Lab</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#fcf7ec;--soft:#c6c2bb;--hot:#ff6829;--line:#403e3b;--coal:#151515;--box:#201f1e;--r:15px}
+html{scroll-padding-top:18px}
+body{margin:0;background:var(--coal);color:var(--ink);font:1rem/1.57 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3,.mark,.btn,summary{font-weight:780;line-height:1.16;letter-spacing:-.035em;text-wrap:balance}
+a{color:var(--ink);text-underline-offset:.23em}
+a:hover{color:#ffae87}
+button,select,textarea{color:inherit;font:inherit}
+button,select,summary{cursor:pointer}
+:focus-visible{outline:3px solid #ffad80;outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(1100px,91%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.bar,.mark,nav,.actions,.caption,footer .wrap,.lang{display:flex;align-items:center}
+.bar,footer .wrap,.caption{justify-content:space-between;gap:12px}
+.bar{padding:18px 0}
+.mark{gap:10px;text-decoration:none;font-style:italic;font-size:1.22rem;font-weight:900}
+.mark svg{width:54px;fill:var(--hot)}
+.mark small{display:block;font:700 .65rem/1.22 ui-monospace,monospace;letter-spacing:.29em;color:var(--soft)}
+.lang{gap:3px}
+.lang a{padding:12px;line-height:1.25;font-size:.9rem;font-weight:650;text-decoration:none;border-radius:7px;color:var(--soft)}
+.lang a[aria-current]{background:#34312d;color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.06fr 1fr;align-items:center;gap:16px;padding:clamp(30px,5vw,66px) 0 30px}
+.kicker,.caption,.number,time{font:700 .77rem/1.45 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}
+.kicker,.number{color:#ff8952}
+.kicker{display:flex;align-items:center;gap:10px}
+.kicker:before{content:"";width:19px;height:3px;background:var(--hot)}
+h1{font-size:clamp(2.8rem,6vw,5.4rem);line-height:1.03;font-weight:880;font-style:italic;letter-spacing:-.055em;margin:14px 0}
+.hero p:not(.kicker){font-size:clamp(1.02rem,1.8vw,1.2rem);color:var(--soft);max-width:39ch}
+.art{background:radial-gradient(ellipse at 55% 48%,#46312670,transparent 69%);margin:0}
+.art svg{width:100%;display:block}
+.caption{color:#aaa49e;font-size:.68rem;letter-spacing:.07em;border-top:1px solid var(--line);padding-top:9px}
+.actions{gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 18px;text-decoration:none;gap:13px;background:var(--hot);border-radius:9px;border:1px solid transparent;color:#1b130e;letter-spacing:-.016em;font-size:1rem}
+.btn:hover{background:#ff9564;color:#110b08}
+.alt{color:var(--ink);background:transparent;border-color:#675f57}
+.alt:hover{background:#403c37;color:white}
+nav{border-block:1px solid var(--line);gap:6px 28px;flex-wrap:wrap;padding:10px 0}
+nav a{color:var(--soft);font-size:.94rem;font-weight:650;padding:11px 0;text-decoration:none}
+section{margin:clamp(34px,5vw,64px) 0}
+h2{font-size:clamp(1.75rem,3.4vw,2.42rem);margin:8px 0 22px}
+h3{font-size:1.24rem;margin:6px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.panel{border:1px solid var(--line);border-radius:var(--r);background:var(--box);padding:clamp(17px,2.5vw,30px);min-width:0}
+.panel p,details p,.note,li,.entry p{color:var(--soft)}
+strong,li::marker{color:var(--ink)}
+.panel p+p,details p+p,.note{margin-top:12px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;padding:19px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:1.1rem;line-height:1.36;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:#ff8952;font:500 1.55rem/1 system-ui}
+details[open] summary:after{content:"−"}
+details p{max-width:76ch;padding-bottom:17px}
+.split{display:grid;grid-template-columns:1fr 1.17fr;gap:clamp(26px,6vw,84px);align-items:start}
+.split h2{margin-bottom:15px}
+#report{border-top:3px solid var(--hot);padding-top:34px}
+ol{padding-left:1.4rem}
+li+li{margin-top:12px}
+li::marker{font-weight:750}
+label{font-weight:650;display:block;margin:16px 0 7px}
+textarea,select{background:#141414;border:1px solid #706962;border-radius:8px;padding:11px;width:100%;min-height:48px}
+textarea{display:block;resize:vertical;min-height:13rem}
+.hint,.status{font-size:.89rem;color:var(--soft)}
+.status{margin-top:10px;display:block;color:#ffb48c}
+.entry{display:grid;grid-template-columns:minmax(90px,1fr) 4fr;gap:14px;border-top:1px solid var(--line);padding:16px 0}
+.entry b{color:#ff9868;font:700 1rem/1.6 ui-monospace,monospace}
+footer{border-top:1px solid var(--line);background:#101010;padding:26px 0}
+footer .wrap{flex-wrap:wrap;color:var(--soft);font-size:.91rem}
+footer a{padding:10px 0}
+@media(max-width:780px){.bar{padding:12px 0}.grid,.split{grid-template-columns:1fr}.hero{grid-template-columns:1fr;gap:12px}.art{width:min(100%,400px);margin:auto}.art svg{max-height:205px}.caption{font-size:.65rem}.grid{gap:10px}nav{gap:0 20px}.btn{padding-inline:15px}}
+@media(max-width:420px){.mark{font-size:.99rem;gap:6px}.mark svg{width:40px}.lang a{padding:12px 8px;font-size:.84rem}.btn{flex-grow:1}nav{gap:0 17px}.entry{grid-template-columns:1fr;gap:5px}.caption{letter-spacing:0}.wrap{width:90%}}
+@media(max-width:340px){.bar{flex-wrap:wrap}.caption{flex-wrap:wrap}.mark small{font-size:.57rem}}
+@media(forced-colors:active){.btn{border:1px solid ButtonText}}</style>
+</head>
+<body id="top">
+<header><div class="bar wrap">
+<a class="mark" href="#top" aria-label="AeroFrame Flight Lab"><svg aria-hidden="true" viewBox="91 158 250 118"><path d="M91 276 185 158H227L133 276ZM148 276 242 158H290L341 253H276L253 210L204 276Z"/></svg><span>AEROFRAME<small>FLIGHT LAB</small></span></a>
+<div class="lang"><a href="aeroframe-support.html" lang="en" >English</a><a href="#top" lang="nb" aria-current="page">Norsk</a></div>
+</div></header>
+<main class="wrap">
+<div class="hero">
+<div><p class="kicker">Android · Beta 0.32.1</p>
+<h1>Pilothjelp</h1>
+<p>Lær å styre dronen, løs et problem eller fortell oss om den siste flyturen din.</p>
+<div class="actions"><a class="btn" href="#report">Meld en feil ↓</a><a class="btn alt" href="#ideas">Del en idé</a></div></div>
+<figure class="art"><svg viewBox="0 0 520 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<defs>
+ <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" fill="none" stroke="#bca48b" stroke-opacity=".17"/></pattern>
+ <linearGradient id="arm"><stop stop-color="#202021"/><stop offset=".5" stop-color="#55514f"/><stop offset="1" stop-color="#222123"/></linearGradient>
+ <linearGradient id="blade" x2=".6" y2=".9"><stop stop-color="#ffb279"/><stop offset=".48" stop-color="#fe6224"/><stop offset="1" stop-color="#a1340b"/></linearGradient>
+ <radialGradient id="cap"><stop stop-color="#88837d"/><stop offset=".7" stop-color="#3e3937"/><stop offset="1" stop-color="#141416"/></radialGradient>
+ <g id="prop">
+  <circle r="77" stroke="#ffb083" fill="#ff7124" fill-opacity=".036" stroke-opacity=".35" stroke-dasharray="3 6"/>
+  <circle r="68" fill="none" stroke="#c46836" stroke-opacity=".24"/>
+  <circle r="25" fill="#191918" stroke="#a59c94" stroke-width="1.4"/>
+  <circle r="20" fill="none" stroke="#cb7845" stroke-dasharray="4 4" stroke-width="3"/>
+  <path id="propeller" d="M-5-5C-13-16-10-35 3-58Q8-67 21-68L25-64C9-38 1-21 6-4L0 3Z" fill="url(#blade)" stroke="#ff9d65" stroke-width=".7"/>
+  <use href="#propeller" transform="rotate(120)"/><use href="#propeller" transform="rotate(240)"/>
+  <circle r="12" fill="url(#cap)" stroke="#ff905d"/><circle r="5" fill="#131416" stroke="#9b9994"/><circle r="2" fill="#b6a999"/>
+ </g>
+</defs>
+<rect x="16" y="8" width="488" height="312" fill="url(#grid)"/>
+<g fill="none" stroke="#e4dbcd" stroke-width="1.6"><path d="M16 34V8H42M478 8H504V34M16 294V320H42M478 320H504V294"/><path opacity=".35" stroke-dasharray="6 6" d="M260 6V324M16 164H504"/></g>
+<circle cx="260" cy="164" r="139" stroke="#e6b792" stroke-opacity=".24" fill="none"/>
+<g transform="translate(260 164) scale(.84) rotate(-15)">
+ <path d="M-117-78L117 78M-117 78L117-78" stroke="#121314" stroke-width="35" stroke-linecap="round"/>
+ <path d="M-117-78L117 78M-117 78L117-78" stroke="url(#arm)" stroke-width="28"/>
+ <path d="M-117-78L117 78M-117 78L117-78" stroke="#bcb4a5" stroke-width="1.3" stroke-dasharray="19 3"/>
+ <path d="M-16 70L-48 117M16 70L48 117" stroke="#88827c" stroke-width="4"/>
+ <path d="M-45 109L-53 124M45 109L53 124" stroke="#ff7234" stroke-width="7" stroke-linecap="round"/>
+ <path d="M-43-61L-23-85H23L43-61V39L25 81H-25L-43 39Z" fill="#181819" stroke="#b6a79d" stroke-width="1.5"/>
+ <path d="M-43-48L-33-55V32L-43 42ZM43-48L33-55V32L43 42Z" fill="#fe6224"/>
+ <rect x="-25" y="-88" width="50" height="27" rx="6" fill="url(#arm)" stroke="#827b76"/>
+ <path d="M-19-88V-94H19V-88" fill="#101010" stroke="#b8b2a7"/>
+ <rect x="-29" y="-54" width="58" height="111" rx="8" fill="url(#arm)" stroke="#736b65" stroke-width="2"/>
+ <path d="M-28-31H28M-28 32H28" stroke="#111" stroke-width="13"/>
+ <path d="M-21-37L-7-37M7 38H21" stroke="#ff7135" stroke-width="2"/>
+ <path fill="#fff3de" transform="translate(-20 -10) scale(.16) translate(-91 -158)" d="M91 276 185 158H227L133 276ZM148 276 242 158H290L341 253H276L253 210L204 276Z"/>
+ <path d="M-12 67H12" stroke="#ff5830" stroke-width="4" stroke-linecap="round"/>
+ <use href="#prop" transform="translate(-114 -75) rotate(45)"/><use href="#prop" transform="translate(114 -75) scale(-1 1) rotate(-15)"/>
+ <use href="#prop" transform="translate(-114 75) scale(-1 1) rotate(65)"/><use href="#prop" transform="translate(114 75) rotate(-16)"/>
+</g></svg><figcaption class="caption"><span>AF / Flight Lab</span><span>Pilotguide  +  01</span></figcaption></figure>
+</div>
+<nav aria-label="På denne siden">
+<a href="#guide">Flyskole</a><a href="#help">Feilsøking</a><a href="#issues">Kjente feil</a><a href="#updates">Versjonsnotater</a><a href="#report">Kontakt</a>
+</nav>
+<section id="guide">
+<p class="kicker">Flyskole</p><h2>Kom deg i lufta</h2>
+<div class="grid">
+<article class="panel"><span class="number">01 / Avgang</span><h3>Start med null gass</h3><p>Sjekk at du ser <strong>THR 0%</strong>. I første leksjon velger du ALT, trykker på ARM og skyver venstre spak forsiktig opp. Før den tilbake til midten ved 2 m for å holde høyden.</p></article>
+<article class="panel"><span class="number">02 / Flyging</span><h3>Stopp avdriften</h3><p>ALT holder høyden. Bytt til <strong>POS</strong> for å bremse når du slipper høyre spak. En tung drone som Atlas 8 trenger ekstra bremselengde.</p></article>
+<article class="panel"><span class="number">03 / Landing</span><h3>Snu ved gult varsel</h3><p>Fly hjem ved 20 % eller når varselet vises. Land på den turkise <strong>H</strong>-en og stå stille for reparasjon og batteribytte. Ved 8 % må du lande på nærmeste åpne sted.</p></article>
+</div></section>
+<section id="help">
+<p class="kicker">Feilsøking</p><h2>Før neste flytur</h2>
+<details><summary>Jeg får ikke startet motorene med kontrolleren</summary><p>Hvis gasspaken går tilbake til midten av seg selv, velger du <strong>Settings → Flight → CENTER</strong>. Sjekk at gassen er på null før du trykker på ARM. Bruk Map RC under Flight for å tilordne aksene på en radiosender. Skjermspakene skjules når en kontroller er tilkoblet.</p></details>
+<details><summary>Hvordan fortsetter jeg en leksjon?</summary><p>Velg <strong>Pause → End Flight</strong> i kurset. Fortsett fra innføringen, ta av fra H og gjenta den delen du var på. Du finner Flight School under Settings → Session.</p></details>
+<details><summary>Telefonen blir varm eller spillet hakker</summary><p>Prøv <strong>Settings → Graphics → High</strong> og sett grensen til <strong>60 FPS</strong>. Velg en lavere innstilling om nødvendig. Ta en pause og la telefonen kjøle seg ned hvis den blir ubehagelig varm. Kjør Benchmark når dronen står stille utenfor Local Play for å sammenligne innstillinger.</p></details>
+<details><summary>Hvor ble oppdragsringene av?</summary><p>Fly alene i Flight Park eller Copper Falls. Start en ny flytur med Damage på. Velg <strong>Pause → Clear Timer</strong> hvis treningsklokken går. Tre ringer bytter plass under fri flyging. Fly gjennom en grønn ring for et enkelt oppdrag.</p></details>
+<details><summary>Hvordan flytter jeg piloten trygt?</summary><p>Når du oppdaterer i Google Play, beholder du appen og trykker på Oppdater. For å flytte piloten velger du <strong>Settings → Session → Pilot Backup → Copy Code</strong>. Lagre koden privat. Kontroller den på den nye enheten før du gjenoppretter. Dette erstatter piloten der. Behold originalen til du har sjekket fremdriften.</p></details>
+<details><summary>Hvorfor finner jeg ikke betaversjonen i Google Play?</summary><p>Bruk Google-kontoen du meldte deg på testen med. Du må melde deg på selv om du er på testerlisten. Hvis du skal bytte fra intern til lukket testing, sjekker du først at den lukkede testen er tilgjengelig. Meld deg deretter av den interne testen og bruk lenken til den lukkede testen.</p></details>
+</section>
+<section class="split" id="report">
+<div><p class="kicker">Tilbakemelding om betaen</p><h2>Meld fra om en feil</h2>
+<ol><li>Velg <strong>Settings → About → Copy Test Report</strong> i AeroFrame. Lagre eventuelle sikkerhetskopikoder privat først. Rapporten erstatter det du har på utklippstavlen.</li>
+<li>Les gjennom rapporten i et privat notat. Ta med versjonskode, styremåte, kart, drone og hva du gjorde før feilen oppsto. Utelat navn, e-postadresser og Pilot Backup-koder.</li>
+<li>Åpne spillet i Play Butikk med testkontoen din. Finn <strong>Privat tilbakemelding til utvikleren</strong> og velg å skrive en tilbakemelding. Gi en vurdering, beskriv feilen kort og les gjennom før du sender.</li></ol>
+<div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=com.thomassensolutions.aeroframe">Åpne Google Play ↗</a><a href="https://support.google.com/googleplay/answer/7003180?hl=no">Hjelp med tilbakemeldinger ↗</a></div>
+<p class="hint note">Private tilbakemeldinger i Google Play er for påmeldte testere mens testen er aktiv. Bruk feltet for privat tilbakemelding. Unngå personopplysninger i offentlige anmeldelser.</p></div>
+<div class="panel" id="ideas">
+<p class="kicker">Feil eller forslag</p><h2>Skriv et kort notat</h2>
+<p>Beskriv én feil eller en idé til neste flytur. Utkastet blir i denne fanen. Siden laster ikke opp noe av det du skriver.</p>
+<div class="composer" hidden>
+<label for="type">Hva har du på hjertet?</label>
+<select id="type"><option value="bug">Feilrapport</option><option value="idea">Forslag til forbedring</option></select>
+<label for="draft">Utkastet ditt</label>
+<textarea id="draft" maxlength="1800" rows="9" autocomplete="off" spellcheck="false" aria-describedby="hint"></textarea>
+<p class="hint" id="hint">Kopiering erstatter innholdet på utklippstavlen. Les gjennom teksten før du limer den inn i en privat tilbakemelding i Google Play.</p>
+<div class="actions"><button class="btn" type="button" id="copy">Kopier utkast</button><a href="https://play.google.com/store/apps/details?id=com.thomassensolutions.aeroframe">Google Play ↗</a></div>
+<span class="status" role="status" id="status"></span></div>
+<noscript><p>Beskriv hva du ville gjøre og hva som kunne hjulpet. Send forslaget som en privat tilbakemelding i Google Play.</p></noscript>
+</div></section>
+<section id="issues" class="split">
+<div><p class="kicker">Kjente feil</p><h2>Dette følger vi opp</h2><article class="panel"><h3>Teknisk tekst i rulleteksten</h3><p>I 0.32.1 vises filnavn og lange kontrollsummer under navnene på bidragsyterne i Credits. De identifiserer grafikkfiler. Du kan trygt hoppe over dem. En ryddigere visning er planlagt til 0.33.</p></article></div>
+<div id="updates"><p class="kicker">Versjonsnotater</p><h2>Siste endringer</h2>
+<div class="entry"><b>0.32.1</b><p>Under Settings → About → Privacy finner du en lenke til hele personvernerklæringen. Kontaktinformasjon og veiledning om sletting er tilgjengelig uten nett.</p></div>
+<div class="entry"><b>0.32</b><p>I Copper Falls speiler elven himmelen. Fjerne fjell er disigere, løvverket har fått bedre lys, elvebredden har flere detaljer og vannspruten er dempet.</p></div>
+<div class="entry"><b>0.31</b><p>Kortere tips i lufta, en velkomst til piloter som vender tilbake og sammenligning av batterier i Hangar.</p></div></div>
+</section>
+</main>
+<footer><div class="wrap"><span>© Thomassen Solutions</span><a href="aeroframe-privacy.html#norsk">Personvern</a><a href="#top">Til toppen ↑</a></div></footer>
+<script>(() => {
+  const nb = document.documentElement.lang === 'nb';
+  const type = document.getElementById('type');
+  const draft = document.getElementById('draft');
+  const copy = document.getElementById('copy');
+  const status = document.getElementById('status');
+  const samples = nb ? {
+    bug: 'AeroFrame · Feilrapport\nVersjon og enhet\n\nKart, drone og styremåte\n\nSlik skjedde det\n\nForventet resultat\n\nDette skjedde',
+    idea: 'AeroFrame · Forslag\nJeg prøvde å …\n\nDet ville hjulpet å …\n\nDette ville gjort flyturen bedre fordi …'
+  } : {
+    bug: 'AeroFrame · Bug report\nBuild and device\n\nMap, drone and controls\n\nSteps to reproduce\n\nExpected result\n\nActual result',
+    idea: 'AeroFrame · Feature idea\nI was trying to …\n\nIt would help if …\n\nThis would improve my flight because …'
+  };
+  const drafts = {...samples};
+  const loadDraft = (key) => {
+    type.value = key;
+    draft.value = drafts[key];
+    status.textContent = '';
+  };
+  const setTopic = () => {
+    if (location.hash === '#ideas') loadDraft('idea');
+    if (location.hash === '#report') loadDraft('bug');
+  };
+  type.addEventListener('change', () => loadDraft(type.value));
+  draft.addEventListener('input', () => {
+    drafts[type.value] = draft.value;
+    status.textContent = '';
+  });
+  window.addEventListener('hashchange', setTopic);
+  document.querySelectorAll('a[href="#ideas"],a[href="#report"]').forEach(link => {
+    link.addEventListener('click', () => loadDraft(link.hash === '#ideas' ? 'idea' : 'bug'));
+  });
+  copy.addEventListener('click', async () => {
+    const text = draft.value.trim();
+    if (!text || text === samples[type.value]) {
+      status.textContent = nb ? 'Skriv litt om flyturen først.' : 'Add a few details about your flight first.';
+      draft.focus();
+      return;
+    }
+    if (/\bAF1[.\-_:]/i.test(text)) {
+      status.textContent = nb ? 'Fjern Pilot Backup-koden før du deler.' : 'Remove your Pilot Backup code before sharing.';
+      draft.focus();
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = nb ? 'Kopiert. Lim inn i en privat tilbakemelding i Play Butikk.' : 'Copied. Paste into private feedback in the Play Store.';
+    } catch {
+      draft.focus();
+      draft.select();
+      status.textContent = nb ? 'Teksten er merket. Velg Kopier på enheten din.' : 'Text selected. Use Copy on your device.';
+    }
+  });
+  loadDraft(location.hash === '#ideas' ? 'idea' : 'bug');
+  document.querySelector('.composer').hidden = false;
+})();</script>
+</body></html>
