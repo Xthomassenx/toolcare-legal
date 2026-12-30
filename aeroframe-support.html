@@ -156,22 +156,24 @@ footer a{padding:10px 0}
 <details><summary>Why can’t I find the beta on Google Play?</summary><p>Use the Google account enrolled for this test. A place on a tester list alone doesn’t enroll you. If you’re moving from internal to closed testing, first confirm the closed test is available to you, then leave internal testing and join using your closed test link.</p></details>
 </section>
 <section class="split" id="report">
-<div><p class="kicker">Beta feedback</p><h2>Report a problem</h2>
+<div><p class="kicker">Contact</p><h2>AeroFrame Support</h2>
+<p>Questions, bug reports and feature ideas are welcome. Email us at <strong><a id="contact" href="mailto:aeroframe.support@proton.me">aeroframe.support@proton.me</a></strong>.</p>
+<h3 style="margin-top:1.45rem">Reporting a problem</h3>
 <ol><li>Open <strong>Settings → About → Copy Test Report</strong> in AeroFrame. Save any backup code privately first. Copying a report replaces your clipboard.</li>
 <li>Review the report in a private note. Include the build, controls, map, drone and the steps that led to the problem. Leave out names, emails and Pilot Backup codes.</li>
-<li>Open the game in the Play Store with your tester account. Under <strong>Private feedback to developer</strong>, choose Write feedback. Add a rating and a short description, review and submit.</li></ol>
+<li>Email the details you want to share. You can also use <strong>Private feedback to developer</strong> on the Play Store listing with your enrolled account.</li></ol>
 <div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=com.thomassensolutions.aeroframe">Open Google Play ↗</a><a href="https://support.google.com/googleplay/answer/7003180?hl=en">Feedback help ↗</a></div>
 <p class="hint note">Google Play feedback is available to enrolled testers when the test is active. Use the private feedback section. Avoid posting personal details in public reviews.</p></div>
 <div class="panel" id="ideas">
 <p class="kicker">Report or suggestion</p><h2>Write a short note</h2>
-<p>Describe one bug or an idea for your next flight. Your draft stays in this tab. Nothing is uploaded by this page.</p>
+<p>Choose a bug or idea. Open the draft in your email app to review and send it. This page never sends email for you.</p>
 <div class="composer" hidden>
 <label for="type">What would you like to share?</label>
 <select id="type"><option value="bug">Bug report</option><option value="idea">Feature idea</option></select>
 <label for="draft">Your draft</label>
 <textarea id="draft" maxlength="1800" rows="9" autocomplete="off" spellcheck="false" aria-describedby="hint"></textarea>
-<p class="hint" id="hint">Copying replaces your clipboard. Review the text before pasting it into private Play feedback.</p>
-<div class="actions"><button class="btn" type="button" id="copy">Copy draft</button><a href="https://play.google.com/store/apps/details?id=com.thomassensolutions.aeroframe">Google Play ↗</a></div>
+<p class="hint" id="hint">Leave out personal details and Pilot Backup codes. Copying replaces your clipboard.</p>
+<div class="actions"><button class="btn" type="button" id="email">Open email app ↗</button><button class="btn alt" type="button" id="copy">Copy draft</button></div>
 <span class="status" role="status" id="status"></span></div>
 <noscript><p>For an idea, describe what you wanted to do and what would help. Share it through private Google Play feedback.</p></noscript>
 </div></section>
@@ -216,7 +218,7 @@ footer a{padding:10px 0}
   document.querySelectorAll('a[href="#ideas"],a[href="#report"]').forEach(link => {
     link.addEventListener('click', () => loadDraft(link.hash === '#ideas' ? 'idea' : 'bug'));
   });
-  copy.addEventListener('click', async () => {
+  const reviewedDraft = () => {
     const text = draft.value.trim();
     if (!text || text === samples[type.value]) {
       status.textContent = nb ? 'Skriv litt om flyturen først.' : 'Add a few details about your flight first.';
@@ -228,9 +230,28 @@ footer a{padding:10px 0}
       draft.focus();
       return;
     }
+    return text;
+  };
+  document.getElementById('email').addEventListener('click', () => {
+    const text = reviewedDraft();
+    if (!text) return;
+    const subject = samples[type.value].split('\n')[0];
+    const recipient = document.getElementById('contact').getAttribute('href');
+    const uri = recipient + '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(text.replace(/\r?\n/g, '\r\n'));
+    if (uri.length > 1800) {
+      status.textContent = nb ? 'Langt utkast. Kopier teksten og lim den inn i en e-post til brukerstøtten.' : 'Long draft. Copy the text and paste it into an email to support.';
+      return;
+    }
+    status.textContent = nb ? 'Hvis e-postappen ikke åpnes, kopier teksten og send den til brukerstøtten.' : 'If no email app opens, copy your text into an email to support.';
+    window.location.href = uri;
+  });
+  copy.addEventListener('click', async () => {
+    const text = reviewedDraft();
+    if (!text) return;
     try {
       await navigator.clipboard.writeText(text);
-      status.textContent = nb ? 'Kopiert. Lim inn i en privat tilbakemelding i Play Butikk.' : 'Copied. Paste into private feedback in the Play Store.';
+      status.textContent = nb ? 'Kopiert. Lim inn i en e-post eller en privat tilbakemelding i Play Butikk.' : 'Copied. Paste into an email or private Play Store feedback.';
     } catch {
       draft.focus();
       draft.select();

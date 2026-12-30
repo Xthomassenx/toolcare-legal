@@ -156,22 +156,24 @@ footer a{padding:10px 0}
 <details><summary>Hvorfor finner jeg ikke betaversjonen i Google Play?</summary><p>Bruk Google-kontoen du meldte deg på testen med. Du må melde deg på selv om du er på testerlisten. Hvis du skal bytte fra intern til lukket testing, sjekker du først at den lukkede testen er tilgjengelig. Meld deg deretter av den interne testen og bruk lenken til den lukkede testen.</p></details>
 </section>
 <section class="split" id="report">
-<div><p class="kicker">Tilbakemelding om betaen</p><h2>Meld fra om en feil</h2>
+<div><p class="kicker">Kontakt</p><h2>AeroFrame brukerstøtte</h2>
+<p>Har du spørsmål, feil eller forslag? Send oss en e-post til <strong><a id="contact" href="mailto:aeroframe.support@proton.me">aeroframe.support@proton.me</a></strong>.</p>
+<h3 style="margin-top:1.45rem">Slik melder du fra om en feil</h3>
 <ol><li>Velg <strong>Settings → About → Copy Test Report</strong> i AeroFrame. Lagre eventuelle sikkerhetskopikoder privat først. Rapporten erstatter det du har på utklippstavlen.</li>
 <li>Les gjennom rapporten i et privat notat. Ta med versjonskode, styremåte, kart, drone og hva du gjorde før feilen oppsto. Utelat navn, e-postadresser og Pilot Backup-koder.</li>
-<li>Åpne spillet i Play Butikk med testkontoen din. Finn <strong>Privat tilbakemelding til utvikleren</strong> og velg å skrive en tilbakemelding. Gi en vurdering, beskriv feilen kort og les gjennom før du sender.</li></ol>
+<li>Send det du vil dele på e-post. Du kan også velge <strong>Privat tilbakemelding til utvikleren</strong> i Play Butikk med testkontoen din.</li></ol>
 <div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=com.thomassensolutions.aeroframe">Åpne Google Play ↗</a><a href="https://support.google.com/googleplay/answer/7003180?hl=no">Hjelp med tilbakemeldinger ↗</a></div>
 <p class="hint note">Private tilbakemeldinger i Google Play er for påmeldte testere mens testen er aktiv. Bruk feltet for privat tilbakemelding. Unngå personopplysninger i offentlige anmeldelser.</p></div>
 <div class="panel" id="ideas">
 <p class="kicker">Feil eller forslag</p><h2>Skriv et kort notat</h2>
-<p>Beskriv én feil eller en idé til neste flytur. Utkastet blir i denne fanen. Siden laster ikke opp noe av det du skriver.</p>
+<p>Velg feil eller forslag. Åpne utkastet i e-postappen, les gjennom og send det selv. Siden sender ingen e-post for deg.</p>
 <div class="composer" hidden>
 <label for="type">Hva har du på hjertet?</label>
 <select id="type"><option value="bug">Feilrapport</option><option value="idea">Forslag til forbedring</option></select>
 <label for="draft">Utkastet ditt</label>
 <textarea id="draft" maxlength="1800" rows="9" autocomplete="off" spellcheck="false" aria-describedby="hint"></textarea>
-<p class="hint" id="hint">Kopiering erstatter innholdet på utklippstavlen. Les gjennom teksten før du limer den inn i en privat tilbakemelding i Google Play.</p>
-<div class="actions"><button class="btn" type="button" id="copy">Kopier utkast</button><a href="https://play.google.com/store/apps/details?id=com.thomassensolutions.aeroframe">Google Play ↗</a></div>
+<p class="hint" id="hint">Utelat personopplysninger og Pilot Backup-koder. Kopiering erstatter innholdet på utklippstavlen.</p>
+<div class="actions"><button class="btn" type="button" id="email">Åpne e-postapp ↗</button><button class="btn alt" type="button" id="copy">Kopier utkast</button></div>
 <span class="status" role="status" id="status"></span></div>
 <noscript><p>Beskriv hva du ville gjøre og hva som kunne hjulpet. Send forslaget som en privat tilbakemelding i Google Play.</p></noscript>
 </div></section>
@@ -216,7 +218,7 @@ footer a{padding:10px 0}
   document.querySelectorAll('a[href="#ideas"],a[href="#report"]').forEach(link => {
     link.addEventListener('click', () => loadDraft(link.hash === '#ideas' ? 'idea' : 'bug'));
   });
-  copy.addEventListener('click', async () => {
+  const reviewedDraft = () => {
     const text = draft.value.trim();
     if (!text || text === samples[type.value]) {
       status.textContent = nb ? 'Skriv litt om flyturen først.' : 'Add a few details about your flight first.';
@@ -228,9 +230,28 @@ footer a{padding:10px 0}
       draft.focus();
       return;
     }
+    return text;
+  };
+  document.getElementById('email').addEventListener('click', () => {
+    const text = reviewedDraft();
+    if (!text) return;
+    const subject = samples[type.value].split('\n')[0];
+    const recipient = document.getElementById('contact').getAttribute('href');
+    const uri = recipient + '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(text.replace(/\r?\n/g, '\r\n'));
+    if (uri.length > 1800) {
+      status.textContent = nb ? 'Langt utkast. Kopier teksten og lim den inn i en e-post til brukerstøtten.' : 'Long draft. Copy the text and paste it into an email to support.';
+      return;
+    }
+    status.textContent = nb ? 'Hvis e-postappen ikke åpnes, kopier teksten og send den til brukerstøtten.' : 'If no email app opens, copy your text into an email to support.';
+    window.location.href = uri;
+  });
+  copy.addEventListener('click', async () => {
+    const text = reviewedDraft();
+    if (!text) return;
     try {
       await navigator.clipboard.writeText(text);
-      status.textContent = nb ? 'Kopiert. Lim inn i en privat tilbakemelding i Play Butikk.' : 'Copied. Paste into private feedback in the Play Store.';
+      status.textContent = nb ? 'Kopiert. Lim inn i en e-post eller en privat tilbakemelding i Play Butikk.' : 'Copied. Paste into an email or private Play Store feedback.';
     } catch {
       draft.focus();
       draft.select();
