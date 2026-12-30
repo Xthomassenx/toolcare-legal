@@ -94,10 +94,10 @@ footer a{padding:10px 0}
 </div></header>
 <main class="wrap">
 <div class="hero">
-<div><p class="kicker">Android · Beta 0.32.1</p>
+<div><p class="kicker">Android · Beta</p>
 <h1>Pilothjelp</h1>
 <p>Lær å styre dronen, løs et problem eller fortell oss om den siste flyturen din.</p>
-<div class="actions"><a class="btn" href="#report">Meld en feil ↓</a><a class="btn alt" href="#ideas">Del en idé</a></div></div>
+<div class="actions"><a class="btn" href="#report">Meld en feil ↓</a><a class="btn alt" href="#ideas">Del en idé</a><a href="#updates-help">Hjelp med oppdatering</a></div></div>
 <figure class="art"><svg viewBox="0 0 520 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
 <defs>
  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" fill="none" stroke="#bca48b" stroke-opacity=".17"/></pattern>
@@ -142,12 +142,17 @@ footer a{padding:10px 0}
 <section id="guide">
 <p class="kicker">Flyskole</p><h2>Kom deg i lufta</h2>
 <div class="grid">
-<article class="panel"><span class="number">01 / Avgang</span><h3>Start med null gass</h3><p>Sjekk at du ser <strong>THR 0%</strong>. I første leksjon velger du ALT, trykker på ARM og skyver venstre spak forsiktig opp. Før den tilbake til midten ved 2 m for å holde høyden.</p></article>
-<article class="panel"><span class="number">02 / Flyging</span><h3>Stopp avdriften</h3><p>ALT holder høyden. Bytt til <strong>POS</strong> for å bremse når du slipper høyre spak. En tung drone som Atlas 8 trenger ekstra bremselengde.</p></article>
+<article class="panel"><span class="number">01 / Avgang</span><h3>Start med null gass</h3><p>Start med lav gass og trykk på <strong>ARM</strong>. Fra 0.34 kan du prøve manuell avgang og øke gassen forsiktig til ca. 2 m. Velg ALT før avgang hvis du trenger høydehjelp. Med ALT holder du høyden ved å sentrere venstre spak.</p></article>
+<article class="panel"><span class="number">02 / Flyging</span><h3>Stopp avdriften</h3><p>LEVEL retter opp dronen når du slipper høyre spak. Du må selv styre høyden. ALT holder høyden. Bytt til <strong>POS</strong> for å bremse når du slipper høyre spak. En tung drone som Atlas 8 trenger ekstra bremselengde.</p></article>
 <article class="panel"><span class="number">03 / Landing</span><h3>Snu ved gult varsel</h3><p>Fly hjem ved 20 % eller når varselet vises. Land på den turkise <strong>H</strong>-en og stå stille for reparasjon og batteribytte. Ved 8 % må du lande på nærmeste åpne sted.</p></article>
 </div></section>
 <section id="help">
 <p class="kicker">Feilsøking</p><h2>Før neste flytur</h2>
+<details id="updates-help"><summary>Jeg ser ikke endringene etter oppdateringen</summary>
+<p>Trykk på <strong>Oppdater</strong> i Google Play. Åpne AeroFrame på nytt og kontroller versjonsnummeret i <strong>Settings → About</strong>. Fra 0.34 kan du velge <strong>Check for updates</strong>. Du får bare varsel om versjoner Google Play tilbyr denne enheten. Velger du Later, skjules varselet for det versjonsnummeret.</p>
+<p>En vanlig oppdatering beholder normalt piloten og fullførte leksjoner. Spill Flight School på nytt, eller velg <strong>Settings → Session → Menu Guide</strong> for å se omvisningen i verkstedet. Fra 0.34 kan du velge <strong>Pause → Show hint</strong> for å få hjelp underveis.</p>
+<p><strong>Installer på nytt kun som siste utvei. Avinstallering sletter den lokale piloten.</strong> Bruk først <strong>Settings → Session → Pilot Backup → Copy Code</strong>. Lagre hele koden privat utenfor AeroFrame. Utklippstavlen er midlertidig. Får du ikke lagret koden, beholder du appen og <a href="#report">kontakter oss</a>. Del aldri koden med noen.</p>
+<p>Etter ny installasjon velger du <strong>Start → Restore Pilot → Review Code</strong> og kontrollerer sammendraget før du gjenoppretter. Sikkerhetskopien inneholder fremdrift i Flight School, men store løpsopptak kan mangle. Spillsammendrag og ytelsestester følger ikke med. En ny installasjon gir ikke tilgang til en versjon som Google Play ikke tilbyr.</p></details>
 <details><summary>Jeg får ikke startet motorene med kontrolleren</summary><p>Hvis gasspaken går tilbake til midten av seg selv, velger du <strong>Settings → Flight → CENTER</strong>. Sjekk at gassen er på null før du trykker på ARM. Bruk Map RC under Flight for å tilordne aksene på en radiosender. Skjermspakene skjules når en kontroller er tilkoblet.</p></details>
 <details><summary>Hvordan fortsetter jeg en leksjon?</summary><p>Velg <strong>Pause → End Flight</strong> i kurset. Fortsett fra innføringen, ta av fra H og gjenta den delen du var på. Du finner Flight School under Settings → Session.</p></details>
 <details><summary>Telefonen blir varm eller spillet hakker</summary><p>Prøv <strong>Settings → Graphics → High</strong> og sett grensen til <strong>60 FPS</strong>. Velg en lavere innstilling om nødvendig. Ta en pause og la telefonen kjøle seg ned hvis den blir ubehagelig varm. Kjør Benchmark når dronen står stille utenfor Local Play for å sammenligne innstillinger.</p></details>
@@ -158,6 +163,8 @@ footer a{padding:10px 0}
 <section class="split" id="report">
 <div><p class="kicker">Kontakt</p><h2>AeroFrame brukerstøtte</h2>
 <p>Har du spørsmål, feil eller forslag? Send oss en e-post til <strong><a id="contact" href="mailto:aeroframe.support@proton.me">aeroframe.support@proton.me</a></strong>.</p>
+<p class="hint">Kopiering erstatter innholdet på utklippstavlen. Lagre en eventuell sikkerhetskopi først.</p>
+<div class="actions"><button id="copy-address" class="btn alt" type="button" hidden>Kopier e-postadresse</button><span class="status" role="status" id="copy-status"></span></div>
 <h3 style="margin-top:1.45rem">Slik melder du fra om en feil</h3>
 <ol><li>Velg <strong>Settings → About → Copy Test Report</strong> i AeroFrame. Lagre eventuelle sikkerhetskopikoder privat først. Rapporten erstatter det du har på utklippstavlen.</li>
 <li>Les gjennom rapporten i et privat notat. Ta med versjonskode, styremåte, kart, drone og hva du gjorde før feilen oppsto. Utelat navn, e-postadresser og Pilot Backup-koder.</li>
@@ -166,10 +173,10 @@ footer a{padding:10px 0}
 <p class="hint note">Private tilbakemeldinger i Google Play er for påmeldte testere mens testen er aktiv. Bruk feltet for privat tilbakemelding. Unngå personopplysninger i offentlige anmeldelser.</p></div>
 <div class="panel" id="ideas">
 <p class="kicker">Feil eller forslag</p><h2>Skriv et kort notat</h2>
-<p>Velg feil eller forslag. Åpne utkastet i e-postappen, les gjennom og send det selv. Siden sender ingen e-post for deg.</p>
+<p>Velg feil, forslag eller generell tilbakemelding. Åpne utkastet i e-postappen, les gjennom og send det selv. Siden sender ingen e-post for deg.</p>
 <div class="composer" hidden>
 <label for="type">Hva har du på hjertet?</label>
-<select id="type"><option value="bug">Feilrapport</option><option value="idea">Forslag til forbedring</option></select>
+<select id="type"><option value="bug">Feilrapport</option><option value="idea">Forslag til forbedring</option><option value="general">Generell tilbakemelding</option></select>
 <label for="draft">Utkastet ditt</label>
 <textarea id="draft" maxlength="1800" rows="9" autocomplete="off" spellcheck="false" aria-describedby="hint"></textarea>
 <p class="hint" id="hint">Utelat personopplysninger og Pilot Backup-koder. Kopiering erstatter innholdet på utklippstavlen.</p>
@@ -178,8 +185,10 @@ footer a{padding:10px 0}
 <noscript><p>Beskriv hva du ville gjøre og hva som kunne hjulpet. Send forslaget som en privat tilbakemelding i Google Play.</p></noscript>
 </div></section>
 <section id="issues" class="split">
-<div><p class="kicker">Kjente feil</p><h2>Dette følger vi opp</h2><article class="panel"><h3>Teknisk tekst i rulleteksten</h3><p>I 0.32.1 vises filnavn og lange kontrollsummer under navnene på bidragsyterne i Credits. De identifiserer grafikkfiler. Du kan trygt hoppe over dem. En ryddigere visning er planlagt til 0.33.</p></article></div>
+<div><p class="kicker">Kjente feil</p><h2>Dette følger vi opp</h2><article class="panel"><h3>Ulike versjoner i testgruppene</h3><p>Interne og lukkede tester kan ha ulike versjoner. Sjekk hvilken Google-konto du bruker før du feilsøker. Oppgi versjonsnummeret fra Settings → About når du kontakter oss.</p></article></div>
 <div id="updates"><p class="kicker">Versjonsnotater</p><h2>Siste endringer</h2>
+<div class="entry"><b>0.34</b><p>Når versjonen er tilgjengelig for deg, kan du sammenligne flyhjelp sideveis, justere kameraet i Settings og trene på å fly hjem. Du finner brukerstøtte og oppdateringer i About.</p></div>
+<div class="entry"><b>0.33.1</b><p>Større velkomstkort, tydeligere markører, flyging med skadet propell og omvisning i verkstedet etter fullført kurs.</p></div>
 <div class="entry"><b>0.32.1</b><p>Under Settings → About → Privacy finner du en lenke til hele personvernerklæringen. Kontaktinformasjon og veiledning om sletting er tilgjengelig uten nett.</p></div>
 <div class="entry"><b>0.32</b><p>I Copper Falls speiler elven himmelen. Fjerne fjell er disigere, løvverket har fått bedre lys, elvebredden har flere detaljer og vannspruten er dempet.</p></div>
 <div class="entry"><b>0.31</b><p>Kortere tips i lufta, en velkomst til piloter som vender tilbake og sammenligning av batterier i Hangar.</p></div></div>
@@ -188,16 +197,35 @@ footer a{padding:10px 0}
 <footer><div class="wrap"><span>© Thomassen Solutions</span><a href="aeroframe-privacy.html#norsk">Personvern</a><a href="#top">Til toppen ↑</a></div></footer>
 <script>(() => {
   const nb = document.documentElement.lang === 'nb';
+  const address = document.getElementById('contact');
+  const addressStatus = document.getElementById('copy-status');
+  const addressButton = document.getElementById('copy-address');
+  addressButton.hidden = false;
+  addressButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(address.textContent.trim());
+      addressStatus.textContent = nb ? 'E-postadressen er kopiert.' : 'Email address copied.';
+    } catch {
+      addressStatus.textContent = nb ? 'Hold inne e-postadressen og velg Kopier.' : 'Press and hold the email address above and choose Copy.';
+    }
+  });
+  const revealHelp = () => {
+    if (location.hash === '#updates-help') document.getElementById('updates-help').open = true;
+  };
+  revealHelp();
+  window.addEventListener('hashchange', revealHelp);
   const type = document.getElementById('type');
   const draft = document.getElementById('draft');
   const copy = document.getElementById('copy');
   const status = document.getElementById('status');
   const samples = nb ? {
     bug: 'AeroFrame · Feilrapport\nVersjon og enhet\n\nKart, drone og styremåte\n\nSlik skjedde det\n\nForventet resultat\n\nDette skjedde',
-    idea: 'AeroFrame · Forslag\nJeg prøvde å …\n\nDet ville hjulpet å …\n\nDette ville gjort flyturen bedre fordi …'
+    idea: 'AeroFrame · Forslag\nJeg prøvde å …\n\nDet ville hjulpet å …\n\nDette ville gjort flyturen bedre fordi …',
+    general: 'AeroFrame · Tilbakemelding\nDette likte jeg …\n\nHer sto jeg fast …\n\nDette vil jeg fly igjen …'
   } : {
     bug: 'AeroFrame · Bug report\nBuild and device\n\nMap, drone and controls\n\nSteps to reproduce\n\nExpected result\n\nActual result',
-    idea: 'AeroFrame · Feature idea\nI was trying to …\n\nIt would help if …\n\nThis would improve my flight because …'
+    idea: 'AeroFrame · Feature idea\nI was trying to …\n\nIt would help if …\n\nThis would improve my flight because …',
+    general: 'AeroFrame · General feedback\nWhat I enjoyed …\n\nWhere I got stuck …\n\nWhat I would fly again …'
   };
   const drafts = {...samples};
   const loadDraft = (key) => {

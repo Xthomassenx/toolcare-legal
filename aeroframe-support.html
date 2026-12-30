@@ -94,10 +94,10 @@ footer a{padding:10px 0}
 </div></header>
 <main class="wrap">
 <div class="hero">
-<div><p class="kicker">Android · Beta 0.32.1</p>
+<div><p class="kicker">Android · Beta</p>
 <h1>Pilot support</h1>
 <p>Learn the controls, solve a flight problem or tell us what happened on your last run.</p>
-<div class="actions"><a class="btn" href="#report">Report a bug ↓</a><a class="btn alt" href="#ideas">Suggest a feature</a></div></div>
+<div class="actions"><a class="btn" href="#report">Report a bug ↓</a><a class="btn alt" href="#ideas">Suggest a feature</a><a href="#updates-help">Update help</a></div></div>
 <figure class="art"><svg viewBox="0 0 520 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
 <defs>
  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" fill="none" stroke="#bca48b" stroke-opacity=".17"/></pattern>
@@ -142,12 +142,17 @@ footer a{padding:10px 0}
 <section id="guide">
 <p class="kicker">Flight school</p><h2>Get off the ground</h2>
 <div class="grid">
-<article class="panel"><span class="number">01 / Takeoff</span><h3>Start with zero throttle</h3><p>Check for <strong>THR 0%</strong>. In the first lesson, select ALT, tap ARM and gently raise the left stick. Center it at 2 m to hold height.</p></article>
-<article class="panel"><span class="number">02 / Flight</span><h3>Stop the drift</h3><p>ALT holds height. Switch to <strong>POS</strong> to brake when you release the right stick. Give a heavy drone like Atlas 8 extra room to stop.</p></article>
+<article class="panel"><span class="number">01 / Takeoff</span><h3>Start with zero throttle</h3><p>Start with low throttle and press <strong>ARM</strong>. From 0.34, try lifting off manually. Raise the throttle gently to reach about 2 m. For help, choose ALT before arming. With ALT on, center the left stick to hold height.</p></article>
+<article class="panel"><span class="number">02 / Flight</span><h3>Stop the drift</h3><p>LEVEL rights the drone when you release the right stick. You manage lift. ALT holds height. Switch to <strong>POS</strong> to brake when you release the right stick. Give a heavy drone like Atlas 8 extra room to stop.</p></article>
 <article class="panel"><span class="number">03 / Landing</span><h3>Come home on amber</h3><p>Head back at 20% or when prompted. Land on the teal <strong>H</strong> and stay still for repairs and a fresh pack. At 8%, land on the nearest clear spot.</p></article>
 </div></section>
 <section id="help">
 <p class="kicker">Troubleshooting</p><h2>Before your next flight</h2>
+<details id="updates-help"><summary>I updated but can’t see the changes</summary>
+<p>Tap <strong>Update</strong> in Google Play. Reopen AeroFrame and check the build in <strong>Settings → About</strong>. From 0.34, use <strong>Check for updates</strong> there. Reminders only appear for builds Google Play offers this installation. Later hides the reminder for that build.</p>
+<p>A normal update usually keeps your pilot and completed lessons. Replay Flight School or choose <strong>Settings → Session → Menu Guide</strong> for the Workshop tour. From 0.34, try <strong>Pause → Show hint</strong> for help during a lesson.</p>
+<p><strong>Reinstall only as a last resort. Uninstalling erases your local pilot.</strong> First use <strong>Settings → Session → Pilot Backup → Copy Code</strong>. Save the entire code privately outside AeroFrame. The clipboard is temporary. If you can’t save it, keep the game installed and <a href="#report">contact support</a>. Never share the code.</p>
+<p>After reinstalling, use <strong>Start → Restore Pilot → Review Code</strong> and check the summary before restoring. Backups include Flight School progress. They can omit large ghost replays and leave out gameplay summaries and benchmarks. Reinstalling won’t unlock a build Google Play hasn’t offered.</p></details>
 <details><summary>My controller won’t arm the drone</summary><p>For a spring-centered throttle, choose <strong>Settings → Flight → CENTER</strong>. Check for zero throttle before arming. For a radio, use Map RC in Flight to assign the axes. Touch sticks hide when a controller is connected.</p></details>
 <details><summary>How do I return to a lesson?</summary><p>Use <strong>Pause → End Flight</strong> in the guided course. Resume from the briefing, take off at H and repeat your current section. Find Flight School under Settings → Session.</p></details>
 <details><summary>My phone gets warm or the frame rate drops</summary><p>Try <strong>Settings → Graphics → High</strong> and set the limit to <strong>60 FPS</strong>. If needed, lower the preset. Stop and let the phone cool if it gets uncomfortably hot. Run Benchmark while stopped outside Local Play to compare settings.</p></details>
@@ -158,6 +163,8 @@ footer a{padding:10px 0}
 <section class="split" id="report">
 <div><p class="kicker">Contact</p><h2>AeroFrame Support</h2>
 <p>Questions, bug reports and feature ideas are welcome. Email us at <strong><a id="contact" href="mailto:aeroframe.support@proton.me">aeroframe.support@proton.me</a></strong>.</p>
+<p class="hint">Copying replaces your clipboard. Save any backup code privately first.</p>
+<div class="actions"><button id="copy-address" class="btn alt" type="button" hidden>Copy email address</button><span class="status" role="status" id="copy-status"></span></div>
 <h3 style="margin-top:1.45rem">Reporting a problem</h3>
 <ol><li>Open <strong>Settings → About → Copy Test Report</strong> in AeroFrame. Save any backup code privately first. Copying a report replaces your clipboard.</li>
 <li>Review the report in a private note. Include the build, controls, map, drone and the steps that led to the problem. Leave out names, emails and Pilot Backup codes.</li>
@@ -166,10 +173,10 @@ footer a{padding:10px 0}
 <p class="hint note">Google Play feedback is available to enrolled testers when the test is active. Use the private feedback section. Avoid posting personal details in public reviews.</p></div>
 <div class="panel" id="ideas">
 <p class="kicker">Report or suggestion</p><h2>Write a short note</h2>
-<p>Choose a bug or idea. Open the draft in your email app to review and send it. This page never sends email for you.</p>
+<p>Choose a bug, an idea or general feedback. Open the draft in your email app to review and send it. This page never sends email for you.</p>
 <div class="composer" hidden>
 <label for="type">What would you like to share?</label>
-<select id="type"><option value="bug">Bug report</option><option value="idea">Feature idea</option></select>
+<select id="type"><option value="bug">Bug report</option><option value="idea">Feature idea</option><option value="general">General feedback</option></select>
 <label for="draft">Your draft</label>
 <textarea id="draft" maxlength="1800" rows="9" autocomplete="off" spellcheck="false" aria-describedby="hint"></textarea>
 <p class="hint" id="hint">Leave out personal details and Pilot Backup codes. Copying replaces your clipboard.</p>
@@ -178,8 +185,10 @@ footer a{padding:10px 0}
 <noscript><p>For an idea, describe what you wanted to do and what would help. Share it through private Google Play feedback.</p></noscript>
 </div></section>
 <section id="issues" class="split">
-<div><p class="kicker">Known issues</p><h2>What we’re tracking</h2><article class="panel"><h3>Technical text in Credits</h3><p>In 0.32.1, filenames and long checksums appear below the artist credits. They identify artwork files. You can safely skip them. A cleaner credits screen is planned for 0.33.</p></article></div>
+<div><p class="kicker">Known issues</p><h2>What we’re tracking</h2><article class="panel"><h3>Different builds in test groups</h3><p>Internal and closed tests may offer different builds. Check your enrolled Google account first. When reporting a problem, include the build shown in Settings → About.</p></article></div>
 <div id="updates"><p class="kicker">Release notes</p><h2>What changed</h2>
+<div class="entry"><b>0.34</b><p>When offered to your device, compare assists in a sideways flight, adjust the camera in Settings and practise a damaged return. Find support and updates in About.</p></div>
+<div class="entry"><b>0.33.1</b><p>A larger welcome card, clearer markers, a bent-prop recovery and a Workshop tour after graduation.</p></div>
 <div class="entry"><b>0.32.1</b><p>Find the full policy link, offline privacy contact and deletion steps under Settings → About → Privacy.</p></div>
 <div class="entry"><b>0.32</b><p>Copper Falls gained sky reflections, softer distant ridges, better-lit foliage, bank detail and lighter spray.</p></div>
 <div class="entry"><b>0.31</b><p>Look for shorter coaching cues in motion, a returning pilot welcome and a battery comparison in the Hangar.</p></div></div>
@@ -188,16 +197,35 @@ footer a{padding:10px 0}
 <footer><div class="wrap"><span>© Thomassen Solutions</span><a href="aeroframe-privacy.html#english">Privacy policy</a><a href="#top">Back to top ↑</a></div></footer>
 <script>(() => {
   const nb = document.documentElement.lang === 'nb';
+  const address = document.getElementById('contact');
+  const addressStatus = document.getElementById('copy-status');
+  const addressButton = document.getElementById('copy-address');
+  addressButton.hidden = false;
+  addressButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(address.textContent.trim());
+      addressStatus.textContent = nb ? 'E-postadressen er kopiert.' : 'Email address copied.';
+    } catch {
+      addressStatus.textContent = nb ? 'Hold inne e-postadressen og velg Kopier.' : 'Press and hold the email address above and choose Copy.';
+    }
+  });
+  const revealHelp = () => {
+    if (location.hash === '#updates-help') document.getElementById('updates-help').open = true;
+  };
+  revealHelp();
+  window.addEventListener('hashchange', revealHelp);
   const type = document.getElementById('type');
   const draft = document.getElementById('draft');
   const copy = document.getElementById('copy');
   const status = document.getElementById('status');
   const samples = nb ? {
     bug: 'AeroFrame · Feilrapport\nVersjon og enhet\n\nKart, drone og styremåte\n\nSlik skjedde det\n\nForventet resultat\n\nDette skjedde',
-    idea: 'AeroFrame · Forslag\nJeg prøvde å …\n\nDet ville hjulpet å …\n\nDette ville gjort flyturen bedre fordi …'
+    idea: 'AeroFrame · Forslag\nJeg prøvde å …\n\nDet ville hjulpet å …\n\nDette ville gjort flyturen bedre fordi …',
+    general: 'AeroFrame · Tilbakemelding\nDette likte jeg …\n\nHer sto jeg fast …\n\nDette vil jeg fly igjen …'
   } : {
     bug: 'AeroFrame · Bug report\nBuild and device\n\nMap, drone and controls\n\nSteps to reproduce\n\nExpected result\n\nActual result',
-    idea: 'AeroFrame · Feature idea\nI was trying to …\n\nIt would help if …\n\nThis would improve my flight because …'
+    idea: 'AeroFrame · Feature idea\nI was trying to …\n\nIt would help if …\n\nThis would improve my flight because …',
+    general: 'AeroFrame · General feedback\nWhat I enjoyed …\n\nWhere I got stuck …\n\nWhat I would fly again …'
   };
   const drafts = {...samples};
   const loadDraft = (key) => {
